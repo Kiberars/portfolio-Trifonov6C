@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арсений Трифонов - Портфолио 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Светлая тема (новогодняя) */
+            --primary-color: #1a6b3c;
+            --secondary-color: #c62828;
+            --accent-color: #d32f2f;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --header-bg: linear-gradient(135deg, #1a6b3c 0%, #2e7d32 100%);
+            --footer-bg: #1a252f;
+            --snow-color: #ffffff;
+            --border-color: #e0e0e0;
+            --theme-icon: '🌞';
+            --star-color: #ffd700;
+            --ornament-1: #c62828;
+            --ornament-2: #0d47a1;
+            --ornament-3: #ff9800;
+            --snowflake: '❄️';
+        }
+
+        .dark-theme {
+            /* Темная тема (новогодняя ночь) */
+            --primary-color: #4caf50;
+            --secondary-color: #ff5722;
+            --accent-color: #ff9800;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --header-bg: linear-gradient(135deg, #0d2818 0%, #1b4332 100%);
+            --footer-bg: #0a0a0a;
+            --snow-color: #4fc3f7;
+            --border-color: #333333;
+            --theme-icon: '🌙';
+            --star-color: #ffeb3b;
+            --ornament-1: #f44336;
+            --ornament-2: #2196f3;
+            --ornament-3: #ffc107;
+            --snowflake: '⭐';
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.5s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Новогодние украшения */
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: var(--snow-color);
+            font-size: 1.5rem;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .ornament {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .ornament-1 { background-color: var(--ornament-1); }
+        .ornament-2 { background-color: var(--ornament-2); }
+        .ornament-3 { background-color: var(--ornament-3); }
+
+        .christmas-tree {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(to bottom, #1a6b3c 0%, #2e7d32 100%);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .christmas-tree::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            background-color: var(--star-color);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        /* Хедер */
+        header {
+            background: var(--header-bg);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        .theme-toggle {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Основной контент */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border-left: 8px solid var(--primary-color);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            flex: 0 0 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 5px solid var(--primary-color);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.8s; }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .tech-item {
+            background-color: rgba(26, 107, 60, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            background-color: rgba(26, 107, 60, 0.2);
+        }
+
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .quality {
+            background-color: rgba(198, 40, 40, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hobby-card {
+            background-color: rgba(26, 107, 60, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        .hobby-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .dreams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dream-card {
+            background: linear-gradient(145deg, rgba(26, 107, 60, 0.1), rgba(255, 255, 255, 0.05));
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dream-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px var(--shadow-color);
+        }
+
+        .dream-card::before {
+            content: '🎁';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+
+        .dream-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '✨';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--star-color);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 1.5rem;
+        }
+
+        .new-year-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1rem;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-image {
+                flex: 0 0 auto;
+                width: 80%;
+                max-width: 300px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tech-grid, .hobby-grid, .dreams-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Новогодние украшения -->
+    <div id="snowflakes"></div>
+    <div id="ornaments"></div>
+    <div class="christmas-tree"></div>
+
+    <!-- Хедер -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>Трифонов Арсений</h1>
+                <p>Тьютор школы программирования KIBERone</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#skills">Навыки</a></li>
+                    <li><a href="#qualities">Качества</a></li>
+                    <li><a href="#hobbies">Увлечения</a></li>
+                    <li><a href="#dreams">Мечты</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Смена темы">🌞</button>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Герой-секция -->
+        <section class="hero" id="about">
+            <div class="hero-image">
+                <img src="hero.png" alt="Арсений Трифонов" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80'">
+            </div>
+            <div class="hero-content">
+                <h2>Привет! Я Арсений</h2>
+                <p><span class="highlight">26 лет, г. Каменск-Уральский</span></p>
+                <p>Я — современный IT-педагог и практикующий специалист, который не только учит, но и сам постоянно учится. Моя работа тьютором в KIBERone позволяет делиться знаниями с новым поколением, а мои личные проекты — оставаться на острие технологий.</p>
+                <p>Я верю, что успех приходит через сочетание глубоких технических навыков, soft skills и страсти к своему делу. Мои ключевые принципы — <span class="highlight">открытость новому, ответственность и эмпатия</span>.</p>
+            </div>
+        </section>
+
+        <!-- Навыки -->
+        <section class="section" id="skills">
+            <h2 class="section-title"><i class="fas fa-code"></i> Профессиональные компетенции</h2>
+            <p>Как тьютор KIBERone я освоил и преподаю широкий спектр технологий:</p>
+            <div class="tech-grid">
+                <div class="tech-item">C#</div>
+                <div class="tech-item">Python</div>
+                <div class="tech-item">Java</div>
+                <div class="tech-item">JavaScript</div>
+                <div class="tech-item">C++</div>
+                <div class="tech-item">HTML+CSS</div>
+                <div class="tech-item">Vibe Coding & AI</div>
+                <div class="tech-item">Нейросети</div>
+                <div class="tech-item">Roblox Studio</div>
+                <div class="tech-item">Thunkable</div>
+                <div class="tech-item">Figma</div>
+                <div class="tech-item">Photoshop</div>
+                <div class="tech-item">Blender</div>
+                <div class="tech-item">Яндекс.Сервисы</div>
+            </div>
+        </section>
+
+        <!-- Качества -->
+        <section class="section" id="qualities">
+            <h2 class="section-title"><i class="fas fa-star"></i> Личные качества</h2>
+            <p>Я ценю в себе и развиваю не только hard skills, но и важные для работы в команде и с учениками soft skills:</p>
+            <div class="qualities">
+                <div class="quality">Дружелюбный</div>
+                <div class="quality">Пунктуальный</div>
+                <div class="quality">Инициативный</div>
+                <div class="quality">Трудолюбивый</div>
+                <div class="quality">Открытый к новому</div>
+                <div class="quality">Чуткий</div>
+                <div class="quality">Сопереживающий</div>
+                <div class="quality">Умный</div>
+            </div>
+        </section>
+
+        <!-- Увлечения -->
+        <section class="section" id="hobbies">
+            <h2 class="section-title"><i class="fas fa-heart"></i> Увлечения и хобби</h2>
+            <p>Мое портфолио — это не только работа, но и хобби, которые часто перерастают в проекты:</p>
+            <div class="hobby-grid">
+                <div class="hobby-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Программирование</h3>
+                    <p>Создание игр и приложений</p>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Дизайн</h3>
+                    <p>От идеи до визуального воплощения</p>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Игры</h3>
+                    <p>Играю и создаю игры</p>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-swimming-pool"></i>
+                    <h3>Плавание</h3>
+                    <p>Регулярные тренировки</p>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Гонки</h3>
+                    <p>Техника, скорость, точность</p>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-language"></i>
+                    <h3>Английский</h3>
+                    <p>Курсы для доступа к мировой информации</p>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-fist-raised"></i>
+                    <h3>Бокс</h3>
+                    <p>Развитие дисциплины и воли</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Мечты -->
+        <section class="section" id="dreams">
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> Цели и мечты</h2>
+            <p>Я стремлюсь к гармоничной и насыщенной жизни, где профессиональные амбиции сочетаются с личным счастьем:</p>
+            <div class="dreams-grid">
+                <div class="dream-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Финансы</h3>
+                    <p>Стабильно высокий доход</p>
+                </div>
+                <div class="dream-card">
+                    <i class="fas fa-plane"></i>
+                    <h3>Путешествия</h3>
+                    <p>Возможность увидеть мир</p>
+                </div>
+                <div class="dream-card">
+                    <i class="fas fa-car-side"></i>
+                    <h3>Крутая машина</h3>
+                    <p>Символ любви к технологиям</p>
+                </div>
+                <div class="dream-card">
+                    <i class="fas fa-dog"></i>
+                    <h3>Добрая собака</h3>
+                    <p>Преданный друг и компаньон</p>
+                </div>
+                <div class="dream-card">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Отличные друзья</h3>
+                    <p>Надежный тыл и простые радости</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Арсений Трифонов</div>
+            <p>IT-педагог, разработчик и дизайнер из Каменск-Уральского</p>
+            <div class="new-year-badge">С Новым 2026 Годом!</div>
+            <div class="copyright">
+                <p>© 2026 Портфолио Арсения Трифонова. Все права защищены.</p>
+                <p>Сайт создан с использованием HTML, CSS и JavaScript.</p>
+                <p>Автор портфолио: Арсений Трифонов</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Смена темы
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+            themeToggle.textContent = '🌙';
+        } else {
+            themeToggle.textContent = '🌞';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('portfolio-theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌞';
+                localStorage.setItem('portfolio-theme', 'light');
+            }
+        });
+
+        // Создание снежинок
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄️';
+                
+                // Случайные параметры
+                const size = Math.random() * 20 + 10;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                
+                snowflake.style.left = `${left}vw`;
+                snowflake.style.fontSize = `${size}px`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${delay}s`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Создание новогодних украшений
+        function createOrnaments() {
+            const ornamentsContainer = document.getElementById('ornaments');
+            const ornamentCount = 30;
+            
+            for (let i = 0; i < ornamentCount; i++) {
+                const ornament = document.createElement('div');
+                ornament.classList.add('ornament');
+                
+                // Случайный тип украшения
+                const ornamentType = Math.floor(Math.random() * 3) + 1;
+                ornament.classList.add(`ornament-${ornamentType}`);
+                
+                // Случайные параметры
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const size = Math.random() * 15 + 5;
+                
+                ornament.style.top = `${top}vh`;
+                ornament.style.left = `${left}vw`;
+                ornament.style.width = `${size}px`;
+                ornament.style.height = `${size}px`;
+                
+                ornamentsContainer.appendChild(ornament);
+            }
+        }
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация появления элементов при скролле
+        function animateOnScroll() {
+            const sections = document.querySelectorAll('.section, .hero');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Инициализация
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            createOrnaments();
+            
+            // Устанавливаем начальные стили для анимации появления
+            document.querySelectorAll('.section, .hero').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s, transform 0.8s';
+            });
+            
+            // Запускаем анимацию появления
+            setTimeout(() => {
+                animateOnScroll();
+            }, 300);
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Новогоднее поздравление при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                alert('С Новым 2026 Годом! 🎄 Пусть этот год принесет реализацию всех твоих профессиональных и личных целей!');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
